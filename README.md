@@ -18,7 +18,7 @@ https://www.udemy.com/course/rtos-building-from-ground-up-on-arm-processors/
 
 ## Structure
 - `drivers/gpio/` - GPIO driver (LED output)
-- `drivers/uart/` - UART driver (clock enable, alternate function, ...)
+- `drivers/uart/` - UART driver (clock enable, alternate function, ...) (MY ADDITION)
 
 # // Based on exercise from Israel Gbati's RTOS course (Udemy)
 - `drivers/led.c/` - led driver
