@@ -1,4 +1,3 @@
-
 #include "usart.h"
 
 #define usart_ker_ck_pres 16000000 // running on HSI by default not until we configure the RCC to 
@@ -57,11 +56,16 @@ static int bd_calc(uint32_t baudrate, uint32_t clk)
 	return (clk + (baudrate / 2U)) / baudrate;
 }
 
-void usart_write()
+void usart_write(uint8_t data)
 {
-	
-	/* check TXE or the TX EMPTY bit on the USARTx_ISR [alt], 0 not empty 1 if empty (I wont enable fifo mode at*/
-	/* put data to USART2_TDR*/
 
+	/* check TXE or the TX EMPTY bit on the USARTx_ISR [alt], 0 not empty 1 if empty (I wont enable fifo mode at*/
+	while(!((USART2->ISR >> 7) & 0x1)); // loop if the bit7 of ISR is 0 (this means the TXD is not empty yet
+	
+	/* put data to USART2_TDR*/
+	USART2->TXE = data;
+	
 }
+
+
 
